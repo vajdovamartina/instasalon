@@ -255,6 +255,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .porovnani.ukaz .rukojet{transition:left 900ms var(--ease-io)}
 }
 @media (prefers-reduced-motion:reduce){.kolaz .f2{transform:rotate(-2deg)}}
+
+/* ===== ÚVOD E: celá fotka ===== */
+.uvod{position:relative;isolation:isolate;min-height:min(92vh,860px);display:flex;flex-direction:column}
+.uvod::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/vlny.jpg) 75% 30%/cover no-repeat;transform:translateY(var(--py,0px)) scale(1.02);transform-origin:center}
+.uvod::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(36,22,31,.94) 0%,rgba(36,22,31,.78) 40%,rgba(36,22,31,.15) 78%,rgba(36,22,31,.05) 100%)}
+.uvod>.wrap{width:100%;flex:1;display:flex;flex-direction:column}
+.hero.hE{display:block;padding:clamp(72px,10vh,120px) 0 clamp(80px,12vh,130px);max-width:780px;margin-top:auto;margin-bottom:auto}
+.hE h1{font-size:clamp(2.4rem,4.8vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#fff;margin:0;max-width:none}
+.hE h1 .radek1{display:block}
+.hE h1 .misto{display:block;white-space:nowrap}
+.hE .sl{color:#E6D3DF;margin:24px 0 32px;max-width:46ch;font-size:1.0625rem}
+.hE .sl b{color:#fff}
+.hE .tl{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.dal{color:var(--ruz);font-weight:600}
+@media (max-width:900px){
+  .uvod{min-height:auto}
+  .uvod::before{background-image:url(img/vlny-640.jpg);background-position:center 18%}
+  .uvod::after{background:linear-gradient(180deg,rgba(36,22,31,.45) 0%,rgba(36,22,31,.82) 48%,#24161F 82%)}
+  .hero.hE{padding:200px 0 56px}
+  .hE h1{font-size:min(9vw,2.6rem)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .uvod::before{animation:priblizeni 2.4s cubic-bezier(.23,1,.32,1) both}
+  @keyframes priblizeni{from{transform:scale(1.12);opacity:.0}to{transform:translateY(var(--py,0px)) scale(1.02);opacity:1}}
+  .js .hE .sl,.js .hE .tl{opacity:0;transform:translateY(28px);animation:nahoru 900ms var(--ease-out) forwards}
+  .js .hE .sl{animation-delay:260ms}.js .hE .tl{animation-delay:380ms}
+}
 </style>
 </head>
 <body>
@@ -272,22 +299,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn" href="https://n1467613.alteg.io" target="_blank" rel="noopener">Rezervovat</a>
       </div>
     </nav>
-    <div class="hero">
-     <div class="hero-text">
-      <h1><span class="radek1">Kadeřnický salon</span> <span class="misto">v&nbsp;Ostravě&#8209;Hrabůvce</span></h1>
-      <p class="motto" lang="en">Where beauty becomes an experience</p>
-      <div class="spodek">
-        <p><b>−10 % na první návštěvu</b> a rovný střih jako dárek. Pracujeme každý den.</p>
-        <div class="tl">
-          <a class="btn" href="https://n1467613.alteg.io" target="_blank" rel="noopener">Vybrat termín online</a>
-          <a class="dal" href="#cenik">Ceník podle délky</a>
-        </div>
+    <div class="hero hE">
+      <h1><span class="radek1">Keratin, který vydrží</span> <span class="misto">až 6–8&nbsp;měsíců</span></h1>
+      <p class="sl">Insta Salon v&nbsp;Ostravě-Hrabůvce. Botox, barvení technikou AirTouch a&nbsp;prodloužení vlasů. <b>−10 % na první návštěvu</b> a rovný střih jako dárek.</p>
+      <div class="tl">
+        <a class="btn" href="https://n1467613.alteg.io" target="_blank" rel="noopener">Vybrat termín online</a>
+        <a class="dal" href="#cenik">Ceník podle délky</a>
       </div>
-     </div>
-     <div class="kolaz">
-       <figure class="f1"><img src="img/vlny-640.jpg" srcset="img/vlny-640.jpg 640w, img/vlny.jpg 1185w" sizes="(min-width:1001px) 360px, 0px" alt="Prodloužené blond vlasy s vlnami v Insta Salonu" width="1185" height="1320" fetchpriority="high"></figure>
-       <figure class="f2"><img src="img/bob-640.jpg" srcset="img/bob-640.jpg 640w, img/bob.jpg 1065w" sizes="(min-width:1001px) 220px, 0px" alt="Mikádo po střihu v Insta Salonu" width="1065" height="1000"></figure>
-     </div>
     </div>
   </div>
 </header>
@@ -441,6 +459,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     tl.forEach(function(t,i){t.setAttribute('aria-pressed',delky[i]===d?'true':'false')});
   }
   vyber(45,false);
+
+  // počítač: fotka v úvodu se při scrollu posouvá pomaleji (hloubka)
+  if(matchMedia('(min-width:901px) and (hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var u=document.querySelector('.uvod'),tick=false;
+    addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=Math.min(scrollY,900);u.style.setProperty('--py',(y*0.25)+'px');tick=false})},{passive:true});
+  }
 
   // odhalení při scrollu, se zpožděním u sourozenců
   var odh=[].slice.call(document.querySelectorAll('.odhal'));
