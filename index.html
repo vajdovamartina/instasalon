@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insta Salon Ostrava-Hrabůvka – keratin, botox, barvení, prodloužení vlasů</title>
 <meta name="description" content="Insta Salon, Dr. Martínka 1590/6, Ostrava-Hrabůvka. Keratin a botox od 2 400 Kč, barvení od 2 300 Kč, prodloužení vlasů od 5 000 Kč / 100 g. −10 % na první návštěvu. Online rezervace, pracujeme každý den.">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#24161F">
 <link rel="canonical" href="https://vajdovamartina.github.io/instasalon/">
@@ -213,6 +214,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .lista{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(36,22,31,.92) 40%)}
   .lista .btn{width:100%}
 }
+
+/* ===== EFEKTY ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+@media (min-width:1001px){
+  .logo{font-size:1.375rem;gap:8px}
+  .logo span{font-size:2.9rem}
+  .nav{padding:24px 0}
+}
+.hero h1 .radek1{display:block}
+/* barevný stín fotek – teplé růžové světlo jako jejich neon */
+.kolaz figure{box-shadow:0 30px 60px -12px rgba(0,0,0,.55),0 18px 70px -10px rgba(235,169,214,.38)}
+.kolaz .f2{box-shadow:0 22px 44px -10px rgba(0,0,0,.6),0 10px 50px -8px rgba(235,169,214,.45)}
+.kolaz{perspective:1200px}
+.kolaz .vrstva{position:absolute;inset:0;transition:transform 600ms var(--ease-out);will-change:transform}
+.btn{box-shadow:0 0 0 rgba(235,169,214,0);transition:transform 160ms var(--ease-out),background-color 160ms ease,box-shadow 300ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{box-shadow:0 10px 30px -6px rgba(235,169,214,.55)}
+  .btn.tmave:hover,.karta .btn:hover{box-shadow:0 10px 30px -8px rgba(36,22,31,.45)}
+  .clen,.box{transition:border-color 200ms ease}
+  .clen:hover,.box:hover{border-color:var(--linka)}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* nástup úvodu */
+  .js .hero h1>span,.js .hero .motto,.js .hero .spodek{opacity:0;transform:translateY(28px);animation:nahoru 900ms var(--ease-out) forwards}
+  .js .hero .misto{animation-delay:110ms}
+  .js .hero .motto{animation-delay:240ms}
+  .js .hero .spodek{animation-delay:360ms}
+  .js .kolaz .f1{opacity:0;transform:translateY(24px) scale(.96);animation:foto 1100ms var(--ease-out) 200ms forwards}
+  .js .kolaz .f2{opacity:0;transform:translate(-28px,36px) rotate(-3deg);animation:foto2 1000ms var(--ease-out) 520ms forwards}
+  @keyframes nahoru{to{opacity:1;transform:none}}
+  @keyframes foto{to{opacity:1;transform:none}}
+  @keyframes foto2{to{opacity:1;transform:rotate(-2deg)}}
+  /* odhalení při scrollu */
+  .js .odhal{opacity:0;transform:translateY(32px);transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:var(--d,0ms)}
+  .js .odhal.videt{opacity:1;transform:none}
+  @media (max-width:760px){.js .odhal{transform:translateY(18px);transition-duration:600ms}}
+  /* nápověda posuvníku */
+  .porovnani.ukaz .po{transition:clip-path 900ms var(--ease-io)}
+  .porovnani.ukaz .rukojet{transition:left 900ms var(--ease-io)}
+}
+@media (prefers-reduced-motion:reduce){.kolaz .f2{transform:rotate(-2deg)}}
 </style>
 </head>
 <body>
@@ -232,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </nav>
     <div class="hero">
      <div class="hero-text">
-      <h1>Kadeřnický salon <span class="misto">v&nbsp;Ostravě&#8209;Hrabůvce</span></h1>
+      <h1><span class="radek1">Kadeřnický salon</span> <span class="misto">v&nbsp;Ostravě&#8209;Hrabůvce</span></h1>
       <p class="motto" lang="en">Where beauty becomes an experience</p>
       <div class="spodek">
         <p><b>−10 % na první návštěvu</b> a rovný střih jako dárek. Pracujeme každý den.</p>
@@ -254,10 +296,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="predpo" id="pred-po">
   <div class="wrap">
     <div>
-      <h2>Před a po</h2>
+      <h2 class="odhal">Před a po</h2>
       <p class="vedl">Přejeďte prstem po fotce. Nový střih a styling z našeho salonu, další výsledky každý týden na <a href="https://instagram.com/instasalon.cz" target="_blank" rel="noopener">@instasalon.cz</a>.</p>
     </div>
-    <div class="porovnani" style="--x:50%">
+    <div class="odhal porovnani" style="--x:50%">
       <img src="img/pred-640.jpg" srcset="img/pred-640.jpg 640w, img/pred.jpg 1185w" sizes="(min-width:761px) 640px, 100vw" alt="Dlouhé tmavé vlasy před střihem" width="1185" height="1300" loading="lazy">
       <img class="po" src="img/po-640.jpg" srcset="img/po-640.jpg 640w, img/po.jpg 1185w" sizes="(min-width:761px) 640px, 100vw" alt="Vlasy po střihu se stylingem do vln" width="1185" height="1300" loading="lazy">
       <span class="stit s1">Před</span><span class="stit s2">Po</span>
@@ -270,13 +312,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="osalonu">
   <div class="wrap">
     <div>
-      <h2>O salonu</h2>
+      <h2 class="odhal">O salonu</h2>
       <p class="vedl">Insta Salon je nový kadeřnický salon v Ostravě-Hrabůvce. Věnujeme se keratinu, botoxu a hloubkové obnově vlasů, barvení včetně techniky AirTouch, prodlužování vlasů mikro a nano kapslemi a péči o pokožku hlavy s Mediceuticals.</p>
       <p class="vedl">Pracujeme každý den. Když nevíte, co si vybrat, přijďte na konzultaci zdarma a domácí péči vám vybereme na míru.</p>
     </div>
     <div class="tym2">
-      <div class="clen"><h3>Svitlana</h3><p>barvení a AirTouch, prodlužování vlasů, keratin a botox, hloubková obnova</p></div>
-      <div class="clen"><h3>Oksana</h3><p>keratin, botox a botoplex, hloubková obnova vlasů, peeling pokožky hlavy</p></div>
+      <div class="odhal clen"><h3>Svitlana</h3><p>barvení a AirTouch, prodlužování vlasů, keratin a botox, hloubková obnova</p></div>
+      <div class="odhal clen"><h3>Oksana</h3><p>keratin, botox a botoplex, hloubková obnova vlasů, peeling pokožky hlavy</p></div>
     </div>
   </div>
 </section>
@@ -284,14 +326,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="cena" id="cenik">
   <div class="wrap">
     <div class="hlava">
-      <h2>Kolik zaplatíte?</h2>
+      <h2 class="odhal">Kolik zaplatíte?</h2>
       <p>Cena záleží na délce vlasů a na tom, jestli si vyberete mastera, nebo top-mastera.</p>
     </div>
     <div class="delky" role="group" aria-label="Délka vlasů"></div>
     <div class="karty" id="karty" aria-live="polite">
-      <div class="karta"><h3>Botox / keratin<small>vyhlazení a lesk až na 6–8 měsíců</small></h3><div class="dvoj"><span class="c">master<b id="k1"></b></span><span class="c">top-master<b id="k2"></b></span></div></div>
-      <div class="karta"><h3>Rekonstrukce / nanokvartizace<small>vícefázová hloubková obnova vlasů</small></h3><div class="dvoj"><span class="c">master<b id="r1"></b></span><span class="c">top-master<b id="r2"></b></span></div></div>
-      <div class="karta"><h3>Barvení / tónování / přeliv<small>&nbsp;</small></h3><div class="dvoj"><span class="c">cena<b id="b1"></b></span></div></div>
+      <div class="odhal karta"><h3>Botox / keratin<small>vyhlazení a lesk až na 6–8 měsíců</small></h3><div class="dvoj"><span class="c">master<b id="k1"></b></span><span class="c">top-master<b id="k2"></b></span></div></div>
+      <div class="odhal karta"><h3>Rekonstrukce / nanokvartizace<small>vícefázová hloubková obnova vlasů</small></h3><div class="dvoj"><span class="c">master<b id="r1"></b></span><span class="c">top-master<b id="r2"></b></span></div></div>
+      <div class="odhal karta"><h3>Barvení / tónování / přeliv<small>&nbsp;</small></h3><div class="dvoj"><span class="c">cena<b id="b1"></b></span></div></div>
     </div>
     <p class="pozn">U keratinu, botoxu a rekonstrukce příplatek za hustotu 200–400 Kč a za prodloužené vlasy 300–500 Kč. <b>Rovný střih jako dárek.</b></p>
   </div>
@@ -300,10 +342,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="otazky">
   <div class="wrap">
     <div class="hlava">
-      <h2>Mýtus vs. pravda</h2>
+      <h2 class="odhal">Mýtus vs. pravda</h2>
       <p>Na co se nás ptáte nejčastěji</p>
     </div>
-    <div class="pas" tabindex="0" aria-label="Otázky, posuňte do strany">
+    <div class="pas odhal" tabindex="0" aria-label="Otázky, posuňte do strany">
       <article class="pribeh ruz"><span class="typ">MÝTUS?</span><div><h3>Keratin ničí vlasy?</h3><p>Tohle slyšíme pořád. Proč je to mýtus, ukazujeme na fotkách před a po.</p></div><a href="https://instagram.com/p/Dg2tPzSEQ_P" target="_blank" rel="noopener">Pravda na Instagramu</a></article>
       <article class="pribeh"><span class="typ">KERATIN</span><div><h3>Jak dlouho vydrží?</h3><p>Dlouhotrvající keratin vydrží až 6–8 měsíců.</p></div><span></span></article>
       <article class="pribeh"><span class="typ">ČAS</span><div><h3>Jak dlouho to trvá?</h3><p>Keratin nebo botox zhruba 4–5,5 hodiny podle délky vlasů. Přesný čas uvidíte při rezervaci.</p></div><span></span></article>
@@ -316,9 +358,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="dalsi">
   <div class="wrap">
-    <h2>Další služby</h2>
+    <h2 class="odhal">Další služby</h2>
     <div class="boxy">
-      <div class="box">
+      <div class="odhal box">
         <h3>Odbarvování technikami<small>AirTouch, brazilská technika, balayage</small></h3>
         <div class="ra"><span>1 odměrka pudru</span><span class="t"></span><span class="c">500 Kč</span></div>
         <p class="po">Korekce AirTouch zhruba 8 odměrek, kompletní AirTouch od nuly zhruba 12.</p>
@@ -326,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="ra"><span>Barvení odrostů (šediny)</span><span class="t"></span><span class="c">od 1 000 Kč</span></div>
         <div class="ra"><span>Výrazné a pestré barvení</span><span class="t"></span><span class="c">individuálně</span></div>
       </div>
-      <div class="box">
+      <div class="odhal box">
         <h3>Prodloužení vlasů<small>cena za 100 g</small></h3>
         <div class="ra"><span>Mikro kapsle (malé)</span><span class="t"></span><span class="c">5 000 Kč</span></div>
         <div class="ra"><span>Nano kapsle (velmi malé)</span><span class="t"></span><span class="c">6 000 Kč</span></div>
@@ -334,13 +376,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="ra"><span>Sundání, naše práce</span><span class="t"></span><span class="c">1 000 Kč</span></div>
         <div class="ra"><span>Sundání, cizí práce</span><span class="t"></span><span class="c">1 500 Kč</span></div>
       </div>
-      <div class="box">
+      <div class="odhal box">
         <h3>Pokožka hlavy<small>Mediceuticals</small></h3>
         <div class="ra"><span>Scalp Detox &amp; Reconstruction<small>hloubkové čištění, 50–60 min</small></span><span class="t"></span><span class="c">1 800 Kč</span></div>
         <div class="ra"><span>Hair &amp; Scalp Reconstruction<small>péče proti vypadávání, 75–90 min</small></span><span class="t"></span><span class="c">od 1 900 Kč</span></div>
         <p class="po">Průměrná délka 1 900 Kč, dlouhé vlasy 2 200 Kč, dlouhé a husté 2 500 Kč.</p>
       </div>
-      <div class="box">
+      <div class="odhal box">
         <h3>Peeling pokožky hlavy<small>na lupy a suchou pokožku</small></h3>
         <div class="ra"><span>1 procedura</span><span class="t"></span><span class="c">500 Kč</span></div>
         <div class="ra"><span>Kurz, 4 procedury</span><span class="t"></span><span class="c">1 600 Kč</span></div>
@@ -367,7 +409,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="kontakt" id="kontakt">
   <div class="wrap">
     <div>
-      <h2>Dr. Martínka 1590/6</h2>
+      <h2 class="odhal">Dr. Martínka 1590/6</h2>
       <dl>
         <dt>Kde</dt><dd>Ostrava-Hrabůvka, 2. patro, po venkovním schodišti</dd>
         <dt>MHD</dt><dd>zastávka Hrabůvka, poliklinika</dd>
@@ -413,6 +455,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     tl.forEach(function(t,i){t.setAttribute('aria-pressed',delky[i]===d?'true':'false')});
   }
   vyber(45,false);
+
+  // odhalení při scrollu, se zpožděním u sourozenců
+  var odh=[].slice.call(document.querySelectorAll('.odhal'));
+  odh.forEach(function(el){var sour=[].slice.call(el.parentElement.children).filter(function(x){return x.classList.contains('odhal')});var i=sour.indexOf(el);if(i>0)el.style.setProperty('--d',Math.min(i,4)*90+'ms')});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('videt');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    odh.forEach(function(el){io.observe(el)});
+  } else {odh.forEach(function(el){el.classList.add('videt')})}
+  // posuvník před/po: jednou se sám pohne, ať je jasné, že se dá táhnout
+  var por=document.querySelector('.porovnani'), rng=por.querySelector('input'), dotek=false;
+  rng.addEventListener('pointerdown',function(){dotek=true;por.classList.remove('ukaz')});
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io2=new IntersectionObserver(function(en){if(en[0].isIntersecting){io2.disconnect();setTimeout(function(){if(dotek)return;por.classList.add('ukaz');por.style.setProperty('--x','68%');setTimeout(function(){if(dotek)return;por.style.setProperty('--x','34%');setTimeout(function(){if(dotek)return;por.style.setProperty('--x','50%');setTimeout(function(){por.classList.remove('ukaz')},950)},950)},950)},500)}},{threshold:.6});
+    io2.observe(por);
+  }
+  // počítač: fotky v úvodu se jemně naklání za myší
+  var kol=document.querySelector('.kolaz');
+  if(kol && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var hero=document.querySelector('.hero'), f1=kol.querySelector('.f1 img'), f2=kol.querySelector('.f2');
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      f1.style.transform='scale(1.06) translate('+(x*-14)+'px,'+(y*-14)+'px)';kol.style.transform='rotateY('+(x*4)+'deg) rotateX('+(y*-3)+'deg)'});
+    hero.addEventListener('pointerleave',function(){f1.style.transform='';kol.style.transform=''});
+    f1.style.transition='transform 700ms cubic-bezier(.23,1,.32,1)';kol.style.transition='transform 700ms cubic-bezier(.23,1,.32,1)';kol.style.transformStyle='preserve-3d';
+  }
 })();
 </script>
 </body>
